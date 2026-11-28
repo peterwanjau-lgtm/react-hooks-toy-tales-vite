@@ -1,19 +1,14 @@
 import React from "react";
 
-function ToyCard() {
+export default function ToyCard({ toy, onDelete, onLike }) {
+  //                                ^^^^^^^^ must be destructured
   return (
-    <div className="card" data-testid="toy-card">
-      <h2>{"" /* Toy's Name */}</h2>
-      <img
-        src={"" /* Toy's Image */}
-        alt={"" /* Toy's Name */}
-        className="toy-avatar"
-      />
-      <p>{"" /* Toy's Likes */} Likes </p>
-      <button className="like-btn">Like {"<3"}</button>
-      <button className="del-btn">Donate to GoodWill</button>
+    <div className="toy-card">
+      <h3>{toy.name}</h3>
+      <img src={toy.image} alt={toy.name} />
+      <p>Likes: {toy.likes}</p>
+      <button onClick={() => onLike(toy.id)}>Like</button>
+      <button onClick={() => onDelete(toy.id)}>Donate</button>
     </div>
   );
 }
-
-export default ToyCard;

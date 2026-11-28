@@ -1,7 +1,7 @@
 import React, { useState } from "react";
-import Header from "./Header";
+import Header from "./components/Header";
 
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import ToyContainer from "./components/ToyContainer";
 import ToyForm from "./components/ToyForm";
 
