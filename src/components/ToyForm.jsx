@@ -1,33 +1,46 @@
 import React from "react";
 
-function ToyForm() {
+import { useState } from "react";
+
+const API = "http://localhost:3001/toys";
+
+export default function ToyForm({ onAddToy }) {
+  const [name, setName] = useState("");
+  const [image, setImage] = useState("");
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    const newToy = { name, image, likes: 0 }; // initial likes = 0
+
+    fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(newToy),
+    })
+      .then((r) => r.json())
+      .then((savedToy) => {
+        onAddToy(savedToy);  // add to state in App
+        setName("");
+        setImage("");
+      });
+  };
+
   return (
-    <div className="container">
-      <form className="add-toy-form">
-        <h3>Create a toy!</h3>
-        <input
-          type="text"
-          name="name"
-          placeholder="Enter a toy's name..."
-          className="input-text"
-        />
-        <br />
-        <input
-          type="text"
-          name="image"
-          placeholder="Enter a toy's image URL..."
-          className="input-text"
-        />
-        <br />
-        <input
-          type="submit"
-          name="submit"
-          value="Create New Toy"
-          className="submit"
-        />
-      </form>
-    </div>
+    <form onSubmit={handleSubmit} className="toy-form">
+      <input
+        placeholder="Toy name"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+        required
+      />
+      <input
+        placeholder="Image URL"
+        value={image}
+        onChange={(e) => setImage(e.target.value)}
+        required
+      />
+      <button type="submit">Add Toy</button>
+    </form>
   );
 }
-
-export default ToyForm;
