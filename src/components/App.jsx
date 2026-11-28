@@ -7,6 +7,12 @@ import ToyContainer from "./ToyContainer";
 function App() {
   const [showForm, setShowForm] = useState(false);
 
+  const handleDelete = (id) => {
+  fetch(`${API}/${id}`, { method: "DELETE" }).then(() => {
+    setToys((prev) => prev.filter((toy) => toy.id !== id));
+  });
+};
+
   function handleClick() {
     setShowForm((showForm) => !showForm);
   }
@@ -18,7 +24,7 @@ function App() {
       <div className="buttonContainer">
         <button onClick={handleClick}>Add a Toy</button>
       </div>
-      <ToyContainer />
+     <ToyContainer toys={toys} onDelete={handleDelete} onLike={handleLike} />
     </>
   );
 }
